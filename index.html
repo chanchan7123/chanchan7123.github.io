@@ -297,13 +297,13 @@
     <div class="g" data-g="종류" style="margin-top:10px"><button type="button">강아지</button><button type="button">고양이</button></div>
     <label class="fl">이름<input type="text" data-f="이름" maxlength="20" placeholder="예: 초코" style="margin-top:7px"></label>
     <label class="fl">품종<input type="text" data-f="품종" maxlength="30" placeholder="예: 말티즈, 코리안숏헤어" style="margin-top:7px"></label>
-    <label class="fl">생년월일 <small>정확히 모르면 대략 적어 주세요</small><input type="tel" data-f="생년월일" data-date maxlength="10" inputmode="numeric" placeholder="예: 20220315" style="margin-top:7px"></label>
+    <label class="fl">생년월일 <small>정확히 모르면 대략 적어 주세요</small><input type="tel" data-f="생년월일" data-date maxlength="10" inputmode="numeric" placeholder="예: 20270101" style="margin-top:7px"></label>
     <span class="fl">성별</span>
     <div class="g" data-g="성별"><button type="button">남아</button><button type="button">여아</button></div>
     <span class="fl">중성화</span>
     <div class="g" data-g="중성화"><button type="button">안 함</button><button type="button">했음</button></div>
     <div class="sub" data-show="중성화=했음" hidden>
-      <label class="fl">마지막 내원일<input type="tel" data-f="중성화내원일" data-date maxlength="10" inputmode="numeric" placeholder="예: 20240510" style="margin-top:7px"></label>
+      <label class="fl">마지막 내원일<input type="tel" data-f="중성화내원일" data-date maxlength="10" inputmode="numeric" placeholder="예: 20270101" style="margin-top:7px"></label>
     </div>
     <span class="fl">동물등록</span>
     <div class="g" data-g="동물등록"><button type="button">안 함</button><button type="button">했음</button></div>
@@ -500,7 +500,7 @@ function 단추(scope, 이름, 말){
 }
 function 글(scope, 이름, 말){
   const el = 내것(scope, '[data-f="' + 이름 + '"]')[0], v = el.value.trim();
-  if ('date' in el.dataset){ if ((말 || v) && !날짜맞나(v)) 틀림(el, (말 || '날짜를 확인해 주세요') + ' (예: 20220315)'); }
+  if ('date' in el.dataset){ if ((말 || v) && !날짜맞나(v)) 틀림(el, (말 || '날짜를 확인해 주세요') + ' (예: 20270101)'); }
   else if (말 && !v) 틀림(el, 말);
   return v;
 }
