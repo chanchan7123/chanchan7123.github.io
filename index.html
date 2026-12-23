@@ -56,6 +56,7 @@
   .hint{margin:0 0 14px;font-size:13px;color:var(--sub);padding-left:33px;}
   .fl{display:block;font-size:14px;font-weight:800;margin:18px 0 7px;}
   .fl small{font-size:12px;font-weight:600;color:var(--sub);margin-left:5px;}
+  .fl small.red{font-size:17.5px;font-weight:900;margin-left:2px;letter-spacing:-.5px;color:#D32F2F;white-space:nowrap;}
 
   input[type=text],input[type=tel],textarea,select{width:100%;border:2px solid var(--o4);border-radius:14px;
     padding:13px 15px;font-size:16.5px;color:var(--ink);background:#FFFBF5;outline:none;
@@ -227,9 +228,9 @@
     <input type="text" id="주소2" placeholder="나머지 주소 (동·호수 등)" aria-label="나머지 주소" style="margin-top:8px" maxlength="60">
     <label class="fl" for="희망">희망 월 보험료</label>
     <div class="won"><input type="tel" id="희망" data-f="희망보험료" data-num maxlength="3" inputmode="numeric" placeholder="예: 5"><span>만원</span></div>
-    <span class="fl">병원비에서 내가 먼저 내는 돈 <small>자기부담금</small></span>
+    <span class="fl">병원비에서 내가 먼저 내는 돈 <small class="red">자기부담금</small></span>
     <div class="g" data-g="자기부담금"><button type="button">3만원</button><button type="button">5만원</button></div>
-    <span class="fl">나머지에서 보험사가 주는 몫 <small>보상비율</small></span>
+    <span class="fl">나머지에서 보험사가 주는 몫 <small class="red">보상비율</small></span>
     <div class="g" data-g="보상비율"><button type="button">50%</button><button type="button">70%</button></div>
     <p class="tip">예) 하루 병원비 23만원에 3만원·70%를 고르면<br>(23만원 − 3만원) × 70% = 14만원을 받아요. 가입한 하루 한도까지만 나와요.</p>
   </section>
