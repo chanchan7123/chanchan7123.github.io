@@ -308,7 +308,7 @@
     <div class="sub" data-show="동물등록=했음" hidden>
       <label class="fl">등록번호<input type="tel" data-f="등록번호" data-num maxlength="15" inputmode="numeric" placeholder="15자리 숫자" style="margin-top:7px"></label>
     </div>
-    <span class="fl">보호소나 은퇴견을 입양하셨나요?</span>
+    <span class="fl">보호소 아이나 은퇴견을 입양하셨나요?</span>
     <div class="g" data-g="입양"><button type="button">아니요</button><button type="button">네</button></div>
     <p class="tip">보호소: 입양증명서를 주는 동물보호센터예요. 개인이 구조한 아이를 입양하셨다면 「아니요」를 눌러 주세요.<br>은퇴견: 군견·경찰견 등으로 일하다 은퇴한 개예요.</p>
     <div class="sub" data-show="입양=네" hidden>
@@ -560,7 +560,7 @@ function 모으기(){
     if (a.중성화 === '했음') a.중성화내원일 = 글(p, '중성화내원일');
     a.동물등록 = 단추(p, '동물등록', '동물등록 여부를 골라 주세요');
     if (a.동물등록 === '했음') a.등록번호 = 글(p, '등록번호');
-    a.입양 = 단추(p, '입양', '보호소나 은퇴견 입양인지 골라 주세요');
+    a.입양 = 단추(p, '입양', '보호소 아이나 은퇴견 입양인지 골라 주세요');
     a.백신 = 단추(p, '백신', '종합백신 여부를 골라 주세요');
     사진모으기(p, a.이름 || '아이' + (i + 1), 사진);
     return a;
