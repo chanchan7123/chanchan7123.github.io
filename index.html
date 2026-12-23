@@ -245,8 +245,8 @@
       <div class="sub" data-show="다견=두 마리 이상" hidden>
         <label class="fl" for="총마리">모두 몇 마리예요?</label>
         <div class="won"><input type="tel" id="총마리" data-f="총마리" data-num maxlength="2" inputmode="numeric" placeholder="예: 3"><span>마리</span></div>
-        <span class="fl">다른 아이는요? <small>여러 개 고를 수 있어요</small></span>
-        <div class="g three" data-g="다른아이" data-multi><button type="button">같이 견적</button><button type="button">이미 가입됨</button><button type="button">보험 없음</button></div>
+        <span class="fl">다른 아이는요? <small>하나만 골라 주세요</small></span>
+        <div class="g three" data-g="다른아이"><button type="button">같이 견적</button><button type="button">이미 가입됨</button><button type="button">보험 없음</button></div>
         <div data-show="다른아이=같이 견적" hidden>
           <button type="button" class="add" id="아이추가">+ 다른 아이 추가</button>
         </div>
@@ -316,9 +316,9 @@
     <div class="sub" data-show="동물등록=했음" hidden>
       <label class="fl">등록번호<input type="tel" data-f="등록번호" data-num maxlength="15" inputmode="numeric" placeholder="15자리 숫자" style="margin-top:7px"></label>
     </div>
-    <span class="fl">보호소 아이나 은퇴견을 입양하셨나요?</span>
+    <span class="fl">보호소에서 입양한 <span class="종류말">아이</span><span data-show="종류=강아지" hidden>이나 은퇴견</span>인가요?</span>
     <div class="g" data-g="입양"><button type="button">아니요</button><button type="button">네</button></div>
-    <p class="tip">보호소: 입양증명서를 주는 동물보호센터예요. 개인이 구조한 아이를 입양하셨다면 「아니요」를 눌러 주세요.<br>은퇴견: 군견·경찰견 등으로 일하다 은퇴한 개예요.</p>
+    <p class="tip">보호소: 입양증명서를 주는 동물보호센터예요. 개인이 구조한 아이를 입양하셨다면 「아니요」를 눌러 주세요.<span data-show="종류=강아지" hidden><br>은퇴견: 군견·경찰견 등으로 일하다 은퇴한 반려견이에요.</span></p>
     <div class="sub" data-show="입양=네" hidden>
       <span class="fl">입양 확인서 사진</span>
       <div class="ph" data-ph="입양 확인서"><label>📷 사진 첨부<input type="file" accept="image/*" multiple></label><div class="thumbs"></div></div>
@@ -369,7 +369,7 @@
       <div class="병력들"></div>
     </div>
     <label class="fl">다니는 병원 <small>지역과 이름</small><input type="text" data-f="병원" maxlength="60" placeholder="예: 강남구 ○○동물병원 (없으면 없음)" style="margin-top:7px"></label>
-    <span class="fl">가족으로 함께 키우는 아이인가요?</span>
+    <span class="fl">가족으로 함께 키우는 <span class="종류말">아이</span>인가요?</span>
     <div class="g" data-g="가족"><button type="button">네</button><button type="button">아니요</button></div>
     <p class="tip">판매·번식·경비처럼 다른 목적으로 키우면 「아니요」를 눌러 주세요.</p>
     <span class="fl">지금 먹는 약·처방식</span>
@@ -444,6 +444,7 @@ document.addEventListener('click', e => {
     const s = 묶음(g);
     열고닫기(s);
     if (g.dataset.g === '다른아이' && 고른것(s, '다른아이').includes('이미 가입됨') && !$('가입들').children.length) 가입추가();
+    if (g.dataset.g === '종류') 제목달기();
     if (g.dataset.g === '병력목록') 병력맞추기(s);
     if (g.dataset.g === '최근3개월' && 고른것(s, '최근3개월')[0] === '있어요' && !s.querySelector('[data-sick]')) 질환추가(s);
     return;
@@ -474,7 +475,9 @@ function 제목달기(){
     const 이름 = p.querySelector('[data-f="이름"]').value.trim();
     p.querySelector('.제목').textContent = 들.length > 1 ? '아이 ' + (i + 1) : '우리 아이';
     p.querySelector('[data-del]').hidden = 들.length < 2;
-    p.짝.querySelector('.제목').textContent = 이름 || (들.length > 1 ? '아이 ' + (i + 1) : '우리 아이');
+    const 말 = {강아지:'반려견', 고양이:'반려묘'}[고른것(p, '종류')[0]] || '';
+    p.짝.querySelector('.제목').textContent = (이름 || (들.length > 1 ? '아이 ' + (i + 1) : '우리 아이')) + (말 ? ' (' + 말 + ')' : '');
+    [p, p.짝].forEach(x => 모두(x, '.종류말').forEach(s => { s.textContent = 말 || '아이'; }));
   });
 }
 function 질환추가(d){ d.querySelector('.질환들').appendChild(찍기('질환틀')); 질환제목(d); }
@@ -608,7 +611,7 @@ function 모으기(){
     if (a.중성화 === '했음') a.중성화내원일 = 글(p, '중성화내원일');
     a.동물등록 = 단추(p, '동물등록', '동물등록 여부를 골라 주세요');
     if (a.동물등록 === '했음') a.등록번호 = 글(p, '등록번호');
-    a.입양 = 단추(p, '입양', '보호소 아이나 은퇴견 입양인지 골라 주세요');
+    a.입양 = 단추(p, '입양', '입양한 아이인지 골라 주세요');
     a.백신 = 단추(p, '백신', '종합백신 여부를 골라 주세요');
     사진모으기(p, a.이름 || '아이' + (i + 1), 사진);
     return a;
