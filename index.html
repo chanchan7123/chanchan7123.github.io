@@ -216,6 +216,8 @@
       <option value="">선택해 주세요</option><option>SKT</option><option>KT</option><option>LG U+</option>
       <option>알뜰폰 SKT</option><option>알뜰폰 KT</option><option>알뜰폰 LGU+</option>
     </select>
+    <label class="fl" for="직업">직업</label>
+    <input type="text" id="직업" data-f="직업" maxlength="30" placeholder="예: 회사원, 주부, 자영업">
     <label class="fl" for="주소">주소</label>
     <div class="two">
       <input type="text" id="우편" placeholder="우편번호" readonly aria-label="우편번호" style="flex:0 0 108px;text-align:center">
@@ -225,6 +227,11 @@
     <input type="text" id="주소2" placeholder="나머지 주소 (동·호수 등)" aria-label="나머지 주소" style="margin-top:8px" maxlength="60">
     <label class="fl" for="희망">희망 월 보험료</label>
     <div class="won"><input type="tel" id="희망" data-f="희망보험료" data-num maxlength="3" inputmode="numeric" placeholder="예: 5"><span>만원</span></div>
+    <span class="fl">병원비에서 내가 먼저 내는 돈 <small>자기부담금</small></span>
+    <div class="g" data-g="자기부담금"><button type="button">3만원</button><button type="button">5만원</button></div>
+    <span class="fl">나머지에서 보험사가 주는 몫 <small>보상비율</small></span>
+    <div class="g" data-g="보상비율"><button type="button">50%</button><button type="button">70%</button></div>
+    <p class="tip">예) 하루 병원비 23만원에 3만원·70%를 고르면<br>(23만원 − 3만원) × 70% = 14만원을 받아요. 가입한 하루 한도까지만 나와요.</p>
   </section>
 
   <section class="card" id="s3">
@@ -261,7 +268,7 @@
     <h2><span class="num">5</span>동의하고 보내기</h2>
     <label class="agree" style="margin-top:12px">
       <input type="checkbox" id="동의">
-      <span><b>[필수]</b> 펫보험 상담을 위한 개인정보(이름·생년월일·성별·연락처·통신사·주소, 반려동물 정보, 첨부한 사진) 수집·이용에 동의합니다.
+      <span><b>[필수]</b> 펫보험 상담을 위한 개인정보(이름·생년월일·성별·연락처·통신사·직업·주소, 반려동물 정보, 첨부한 사진) 수집·이용에 동의합니다.
       상담 목적 외에는 쓰지 않으며, 상담이 끝나면 파기합니다.</span>
     </label>
     <button type="button" class="submit" id="보내기">우리 아이 맞춤 견적 받아보기</button>
@@ -295,6 +302,7 @@
     <div class="g" data-g="종류" style="margin-top:10px"><button type="button">강아지</button><button type="button">고양이</button></div>
     <label class="fl">이름<input type="text" data-f="이름" maxlength="20" placeholder="예: 초코" style="margin-top:7px"></label>
     <label class="fl">품종<input type="text" data-f="품종" maxlength="30" placeholder="예: 말티즈, 코리안숏헤어" style="margin-top:7px"></label>
+    <label class="fl">털색<input type="text" data-f="털색" maxlength="20" placeholder="예: 흰색, 갈색·흰색" style="margin-top:7px"></label>
     <label class="fl">생년월일 <small>정확히 모르면 대략 적어 주세요</small><input type="tel" data-f="생년월일" data-date maxlength="10" inputmode="numeric" placeholder="예: 20270101" style="margin-top:7px"></label>
     <span class="fl">성별</span>
     <div class="g" data-g="성별"><button type="button">남아</button><button type="button">여아</button></div>
@@ -317,6 +325,11 @@
     </div>
     <span class="fl">최근 1년 종합백신</span>
     <div class="g" data-g="백신"><button type="button">맞았어요</button><button type="button">안 맞았어요</button></div>
+    <span class="fl">아이 사진 <small>있으면 붙여 주세요. 나중에 카톡으로 주셔도 돼요</small></span>
+    <div class="two">
+      <div class="ph" data-ph="정면"><label>📷 정면<input type="file" accept="image/*"></label><div class="thumbs"></div></div>
+      <div class="ph" data-ph="측면"><label>📷 옆모습<input type="file" accept="image/*"></label><div class="thumbs"></div></div>
+    </div>
   </div>
 </template>
 
@@ -341,13 +354,24 @@
 <template id="고지틀">
   <div class="pet" data-scope data-duty>
     <div class="head"><span class="제목">아이</span></div>
-    <span class="fl">최근 3개월 안에 병원 방문·검사·투약·수술이 있었나요?</span>
+    <span class="fl">지금 치료 중이거나 지켜보는 병이 있나요? 아니면 최근 3개월 안에 병원에 간 적이 있나요? <small>검사·약·수술도 포함</small></span>
     <div class="g" data-g="최근3개월"><button type="button">없어요</button><button type="button">있어요</button></div>
     <div data-show="최근3개월=있어요" hidden>
       <div class="질환들"></div>
       <button type="button" class="add" data-add="질환">+ 다른 질환</button>
     </div>
     <p class="tip">기억이 잘 안 나시면 다니신 병원에 진료내역서 요청해서 신청 후 카톡으로 보내 주시면 같이 확인해 드릴게요!</p>
+    <span class="fl">태어나서 지금까지 진단받았거나, 의심된다고 들은 병이 있나요? <small>다 나은 병도 포함</small></span>
+    <div class="g" data-g="병력"><button type="button">없어요</button><button type="button">있어요</button></div>
+    <div class="sub" data-show="병력=있어요" hidden>
+      <span class="fl">해당하는 곳을 모두 눌러 주세요</span>
+      <div class="g chips" data-g="병력목록" data-multi><button type="button">심장</button><button type="button">간·신장·췌장·담도</button><button type="button">결석·방광염</button><button type="button">당뇨·호르몬</button><button type="button">경련·디스크</button><button type="button">눈</button><button type="button">귀·피부</button><button type="button">이빨·잇몸</button><button type="button">슬개골·고관절</button><button type="button">혈액</button><button type="button">암</button><button type="button">심장사상충</button><button type="button">타고난 병·장애</button></div>
+      <div class="병력들"></div>
+    </div>
+    <label class="fl">다니는 병원 <small>지역과 이름</small><input type="text" data-f="병원" maxlength="60" placeholder="예: 강남구 ○○동물병원 (없으면 없음)" style="margin-top:7px"></label>
+    <span class="fl">가족으로 함께 키우는 아이인가요?</span>
+    <div class="g" data-g="가족"><button type="button">네</button><button type="button">아니요</button></div>
+    <p class="tip">판매·번식·경비처럼 다른 목적으로 키우면 「아니요」를 눌러 주세요.</p>
     <span class="fl">지금 먹는 약·처방식</span>
     <div class="g" data-g="복용"><button type="button">없어요</button><button type="button">있어요</button></div>
     <div data-show="복용=있어요" hidden><input type="text" data-f="복용내용" maxlength="100" placeholder="예: 심장약, 신장 처방사료" aria-label="먹는 약·처방식 내용" style="margin-top:10px"></div>
@@ -372,6 +396,18 @@
     <label class="fl">이유<input type="text" data-f="이유" maxlength="80" placeholder="예: 계속 긁어서" style="margin-top:7px"></label>
     <span class="fl">영수증·진료내역서 사진 <small>있으면 붙여 주세요</small></span>
     <div class="ph" data-ph="영수증·진료내역서"><label>📷 사진 첨부<input type="file" accept="image/*" multiple></label><div class="thumbs"></div></div>
+  </div>
+</template>
+
+<!-- 지금까지 앓은 병 (누른 단추마다 하나) -->
+<template id="병력틀">
+  <div class="sick" data-scope data-ill>
+    <div class="head"><span class="제목"></span></div>
+    <label class="fl">들으신 병 이름<input type="text" data-f="병명" maxlength="60" placeholder="예: 슬개골 탈구 2기" style="margin-top:7px"></label>
+    <span class="fl">마지막으로 진료받은 때</span>
+    <div class="g" data-g="시기"><button type="button">6개월 안</button><button type="button">그보다 전</button></div>
+    <span class="fl">지금은요?</span>
+    <div class="g three" data-g="상태"><button type="button">다 나음</button><button type="button">관찰 중</button><button type="button">치료 중</button></div>
   </div>
 </template>
 
@@ -408,6 +444,7 @@ document.addEventListener('click', e => {
     const s = 묶음(g);
     열고닫기(s);
     if (g.dataset.g === '다른아이' && 고른것(s, '다른아이').includes('이미 가입됨') && !$('가입들').children.length) 가입추가();
+    if (g.dataset.g === '병력목록') 병력맞추기(s);
     if (g.dataset.g === '최근3개월' && 고른것(s, '최근3개월')[0] === '있어요' && !s.querySelector('[data-sick]')) 질환추가(s);
     return;
   }
@@ -444,6 +481,15 @@ function 질환추가(d){ d.querySelector('.질환들').appendChild(찍기('질�
 function 질환제목(d){
   const 들 = 모두(d, '[data-sick]');
   들.forEach((s, i) => { s.querySelector('.제목').textContent = '질환 ' + (i + 1); s.querySelector('.del').hidden = 들.length < 2; });
+}
+/* 단추를 풀면 감추기만 한다: 잘못 눌러도 적은 내용이 안 날아간다 */
+function 병력맞추기(d){
+  const 켠것 = 고른것(d, '병력목록'), 통 = d.querySelector('.병력들');
+  켠것.forEach(이름 => {
+    if ([...통.children].some(c => c.갈래 === 이름)) return;
+    const c = 찍기('병력틀'); c.갈래 = 이름; c.querySelector('.제목').textContent = 이름; 통.appendChild(c);
+  });
+  [...통.children].forEach(c => { c.hidden = !켠것.includes(c.갈래); });
 }
 function 가입추가(){ $('가입들').appendChild(찍기('가입틀')); 가입제목(); }
 function 가입제목(){
@@ -543,7 +589,7 @@ function 모으기(){
     보장: 단추(F, '보장'),
     보호자: { 이름: 글(F, '이름', '보호자 이름을 적어 주세요'), 생년월일: 글(F, '생년월일', '보호자 생년월일을 적어 주세요'),
       성별: 단추(F, '성별', '보호자 성별을 골라 주세요'), 연락처: 글(F, '연락처', '연락처를 적어 주세요'),
-      통신사: 글(F, '통신사', '통신사를 골라 주세요') }
+      통신사: 글(F, '통신사', '통신사를 골라 주세요'), 직업: 글(F, '직업', '직업을 적어 주세요') }
   };
   if (!/^01\d-\d{3,4}-\d{4}$/.test(값.보호자.연락처)) 틀림($('전화'), '연락처를 확인해 주세요');
   const 주 = $('주소').value.trim(), 우 = $('우편').value;
@@ -551,11 +597,13 @@ function 모으기(){
   값.보호자.주소 = ((우 ? '(' + 우 + ') ' : '') + 주 + ' ' + $('주소2').value.trim()).trim();
   const 희망 = 글(F, '희망보험료', '희망 월 보험료를 적어 주세요');
   값.보호자.희망보험료 = 희망 ? '월 ' + 희망 + '만원' : '';
+  값.보호자.자기부담금 = 단추(F, '자기부담금', '자기부담금을 골라 주세요');
+  값.보호자.보상비율 = 단추(F, '보상비율', '보상비율을 골라 주세요');
 
   const 펫들 = 모두($('아이들'), '[data-pet]');
   값.아이들 = 펫들.map((p, i) => {
     const a = { 종류: 단추(p, '종류', '강아지인지 고양이인지 골라 주세요'), 이름: 글(p, '이름', '아이 이름을 적어 주세요'),
-      품종: 글(p, '품종', '품종을 적어 주세요'), 생년월일: 글(p, '생년월일', '아이 생년월일을 적어 주세요'),
+      품종: 글(p, '품종', '품종을 적어 주세요'), 털색: 글(p, '털색', '털색을 적어 주세요'), 생년월일: 글(p, '생년월일', '아이 생년월일을 적어 주세요'),
       성별: 단추(p, '성별', '아이 성별을 골라 주세요'), 중성화: 단추(p, '중성화', '중성화 여부를 골라 주세요') };
     if (a.중성화 === '했음') a.중성화내원일 = 글(p, '중성화내원일');
     a.동물등록 = 단추(p, '동물등록', '동물등록 여부를 골라 주세요');
@@ -587,13 +635,23 @@ function 모으기(){
   }
   펫들.forEach((p, i) => {
     const d = p.짝, a = 값.아이들[i], 앞 = a.이름 || '아이' + (i + 1);
-    a.최근3개월 = 단추(d, '최근3개월', '최근 3개월 병원 방문 여부를 골라 주세요');
+    a.최근3개월 = 단추(d, '최근3개월', '지금 치료 중인 병이나 최근 3개월 병원 방문이 있는지 골라 주세요');
     a.질환들 = a.최근3개월 !== '있어요' ? [] : 모두(d, '[data-sick]').map(s => {
       const q = { 질환: 글(s, '질환', '질환을 적어 주세요'), 기간: 글(s, '기간', '기간을 적어 주세요'),
         처치: 글(s, '처치', '어떤 처치를 받았는지 적어 주세요'), 이유: 글(s, '이유') };
       사진모으기(s, 앞 + ' ' + q.질환, 사진);
       return q;
     });
+    a.병력 = 단추(d, '병력', '지금까지 진단받았거나 의심된다고 들은 병이 있는지 골라 주세요');
+    a.병력들 = [];
+    if (a.병력 === '있어요'){
+      단추(d, '병력목록', '해당하는 병을 하나 이상 눌러 주세요');
+      a.병력들 = 모두(d, '[data-ill]').filter(c => !c.hidden).map(c => ({ 갈래: c.갈래,
+        병명: 글(c, '병명', c.갈래 + ' 병 이름을 적어 주세요'), 시기: 단추(c, '시기', c.갈래 + ' 진료를 마지막으로 받은 때를 골라 주세요'),
+        상태: 단추(c, '상태', c.갈래 + ' 지금 상태를 골라 주세요') }));
+    }
+    a.병원 = 글(d, '병원', '다니는 병원을 적어 주세요. 없으면 「없음」이라고 적어 주세요');
+    a.가족 = 단추(d, '가족', '가족으로 함께 키우는 아이인지 골라 주세요');
     a.복용 = 단추(d, '복용', '지금 먹는 약·처방식이 있는지 골라 주세요');
     if (a.복용 === '있어요') a.복용 = 글(d, '복용내용', '먹는 약·처방식을 적어 주세요');
     a.예정 = 단추(d, '예정', '예정된 수술·검사가 있는지 골라 주세요');
