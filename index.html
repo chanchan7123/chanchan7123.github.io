@@ -234,20 +234,16 @@
       <span class="fl" style="font-size:15px">몇 마리와 함께 사세요?</span>
       <div class="g" data-g="다견"><button type="button">한 마리</button><button type="button">두 마리 이상</button></div>
       <div class="sub" data-show="다견=두 마리 이상" hidden>
+        <label class="fl" for="총마리">모두 몇 마리예요?</label>
+        <div class="won"><input type="tel" id="총마리" data-f="총마리" data-num maxlength="2" inputmode="numeric" placeholder="예: 3"><span>마리</span></div>
         <span class="fl">다른 아이는요? <small>둘 다 고를 수 있어요</small></span>
         <div class="g" data-g="다른아이" data-multi><button type="button">같이 견적</button><button type="button">이미 가입됨</button></div>
         <div data-show="다른아이=같이 견적" hidden>
           <button type="button" class="add" id="아이추가">+ 다른 아이 추가</button>
         </div>
         <div data-show="다른아이=이미 가입됨" hidden>
-          <span class="fl">가입한 보험회사</span>
-          <div class="g chips" data-g="가입회사" data-multi>
-            <button type="button">KB</button><button type="button">현대</button><button type="button">메리츠</button>
-            <button type="button">삼성</button><button type="button">DB</button><button type="button">직접 입력</button>
-          </div>
-          <div data-show="가입회사=직접 입력" hidden>
-            <input type="text" data-f="가입회사직접" maxlength="30" placeholder="보험회사 이름" aria-label="보험회사 이름" style="margin-top:10px">
-          </div>
+          <div id="가입들"></div>
+          <button type="button" class="add" id="가입추가">+ 이미 가입한 아이 추가</button>
         </div>
       </div>
     </div>
@@ -310,14 +306,36 @@
     <div class="sub" data-show="동물등록=했음" hidden>
       <label class="fl">등록번호<input type="tel" data-f="등록번호" data-num maxlength="15" inputmode="numeric" placeholder="15자리 숫자" style="margin-top:7px"></label>
     </div>
-    <span class="fl">유기동물 입양</span>
-    <div class="g" data-g="유기입양"><button type="button">아니요</button><button type="button">네</button></div>
-    <div class="sub" data-show="유기입양=네" hidden>
+    <span class="fl">입양한 아이인가요?</span>
+    <div class="g" data-g="입양"><button type="button">아니요</button><button type="button">유기동물</button><button type="button">은퇴견</button></div>
+    <p class="tip">은퇴견: 군견·경찰견 등으로 일하다 은퇴한 개 (입양 확인증 필요)</p>
+    <div class="sub" data-show="입양=유기동물" hidden>
       <span class="fl">입양증명서 사진</span>
       <div class="ph" data-ph="입양증명서"><label>📷 사진 첨부<input type="file" accept="image/*" multiple></label><div class="thumbs"></div></div>
     </div>
+    <div class="sub" data-show="입양=은퇴견" hidden>
+      <span class="fl">입양 확인증 사진</span>
+      <div class="ph" data-ph="은퇴견 입양 확인증"><label>📷 사진 첨부<input type="file" accept="image/*" multiple></label><div class="thumbs"></div></div>
+    </div>
     <span class="fl">최근 1년 종합백신</span>
     <div class="g" data-g="백신"><button type="button">맞았어요</button><button type="button">안 맞았어요</button></div>
+  </div>
+</template>
+
+<!-- 이미 가입한 아이 -->
+<template id="가입틀">
+  <div class="sick" data-scope data-joined>
+    <div class="head"><span class="제목">가입한 아이</span><button type="button" class="del" data-del="가입">빼기</button></div>
+    <label class="fl">이름<input type="text" data-f="이름" maxlength="20" placeholder="예: 콩이" style="margin-top:7px"></label>
+    <div class="g" data-g="종류" style="margin-top:12px"><button type="button">강아지</button><button type="button">고양이</button></div>
+    <span class="fl">가입한 보험회사</span>
+    <div class="g chips" data-g="회사">
+      <button type="button">KB</button><button type="button">현대</button><button type="button">메리츠</button>
+      <button type="button">삼성</button><button type="button">DB</button><button type="button">직접 입력</button>
+    </div>
+    <div data-show="회사=직접 입력" hidden>
+      <input type="text" data-f="회사직접" maxlength="30" placeholder="보험회사 이름" aria-label="보험회사 이름" style="margin-top:10px">
+    </div>
   </div>
 </template>
 
@@ -391,12 +409,14 @@ document.addEventListener('click', e => {
     g.classList.remove('bad');
     const s = 묶음(g);
     열고닫기(s);
+    if (g.dataset.g === '다른아이' && 고른것(s, '다른아이').includes('이미 가입됨') && !$('가입들').children.length) 가입추가();
     if (g.dataset.g === '최근3개월' && 고른것(s, '최근3개월')[0] === '있어요' && !s.querySelector('[data-sick]')) 질환추가(s);
     return;
   }
   const 뺌 = e.target.closest('[data-del]');
   if (뺌){
     if (뺌.dataset.del === '아이'){ const p = 뺌.closest('[data-pet]'); p.짝.remove(); p.remove(); 제목달기(); }
+    else if (뺌.dataset.del === '가입'){ 뺌.closest('[data-joined]').remove(); 가입제목(); }
     else { const d = 뺌.closest('[data-duty]'); 뺌.closest('[data-sick]').remove(); 질환제목(d); }
     return;
   }
@@ -427,6 +447,12 @@ function 질환제목(d){
   const 들 = 모두(d, '[data-sick]');
   들.forEach((s, i) => { s.querySelector('.제목').textContent = '질환 ' + (i + 1); s.querySelector('.del').hidden = 들.length < 2; });
 }
+function 가입추가(){ $('가입들').appendChild(찍기('가입틀')); 가입제목(); }
+function 가입제목(){
+  const 들 = [...$('가입들').children];
+  들.forEach((s, i) => { s.querySelector('.제목').textContent = '가입한 아이' + (들.length > 1 ? ' ' + (i + 1) : ''); s.querySelector('.del').hidden = 들.length < 2; });
+}
+$('가입추가').addEventListener('click', 가입추가);
 $('아이추가').addEventListener('click', () => 아이추가().scrollIntoView({behavior:'smooth', block:'start'}));
 아이추가();
 
@@ -536,7 +562,8 @@ function 모으기(){
     if (a.중성화 === '했음') a.중성화내원일 = 글(p, '중성화내원일');
     a.동물등록 = 단추(p, '동물등록', '동물등록 여부를 골라 주세요');
     if (a.동물등록 === '했음') a.등록번호 = 글(p, '등록번호');
-    a.유기입양 = 단추(p, '유기입양', '유기동물 입양 여부를 골라 주세요');
+    a.입양 = 단추(p, '입양', '입양한 아이인지 골라 주세요');
+    if (a.입양 === '은퇴견' && a.종류 === '고양이') 틀림(내것(p, '[data-g="입양"]')[0], '은퇴견은 강아지만 고를 수 있어요');
     a.백신 = 단추(p, '백신', '종합백신 여부를 골라 주세요');
     사진모으기(p, a.이름 || '아이' + (i + 1), 사진);
     return a;
@@ -546,12 +573,19 @@ function 모으기(){
   if (펫들.length > 1 && !고른것(M, '다른아이').includes('같이 견적') || 펫들.length > 1 && 값.다견 === '한 마리')
     틀림($('다견칸'), '아이를 ' + 펫들.length + '마리 적으셨어요. 「두 마리 이상 → 같이 견적」을 고르거나 필요 없는 아이를 빼 주세요');
   if (값.다견 === '두 마리 이상'){
+    값.총마리 = 글(M, '총마리', '모두 몇 마리인지 적어 주세요');
     값.다른아이 = 단추(M, '다른아이', '다른 아이는 어떤지 골라 주세요');
     if (값.다른아이.includes('같이 견적') && 펫들.length < 2) 틀림($('아이추가'), '「+ 다른 아이 추가」를 눌러 다른 아이도 적어 주세요');
     if (값.다른아이.includes('이미 가입됨')){
-      값.가입회사 = 단추(M, '가입회사', '가입한 보험회사를 골라 주세요');
-      if (값.가입회사.includes('직접 입력')) 값.가입회사 = 값.가입회사.replace('직접 입력', 글(M, '가입회사직접', '보험회사 이름을 적어 주세요'));
+      값.가입아이들 = [...$('가입들').children].map(s => {
+        const g = { 이름: 글(s, '이름', '이미 가입한 아이 이름을 적어 주세요'), 종류: 단추(s, '종류', '이미 가입한 아이가 강아지인지 고양이인지 골라 주세요'),
+          회사: 단추(s, '회사', '가입한 보험회사를 골라 주세요') };
+        if (g.회사 === '직접 입력') g.회사 = 글(s, '회사직접', '보험회사 이름을 적어 주세요');
+        return g;
+      });
     }
+    const 적은수 = 펫들.length + (값.가입아이들 || []).length;
+    if (값.총마리 && +값.총마리 < Math.max(2, 적은수)) 틀림($('총마리'), 적은수 > 1 ? '적어 주신 아이가 ' + 적은수 + '마리예요. 모두 몇 마리인지 확인해 주세요' : '두 마리 이상이면 2부터 적어 주세요');
   }
   펫들.forEach((p, i) => {
     const d = p.짝, a = 값.아이들[i], 앞 = a.이름 || '아이' + (i + 1);
